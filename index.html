@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victor Muthii Munene — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #12181F;
+    --paper-line: #1D2530;
+    --ink: #F1EBDC;
+    --ink-soft: #A79E8B;
+    --forest: #3E8E82;
+    --forest-deep: #7FD6C4;
+    --gold: #D8A64A;
+    --slate: #3E5C76;
+    --rule: #3D4652;
+    --white: #FBFAF5;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold); color:var(--white);}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+
+  a{color:inherit;}
+
+  /* ---- Ledger rule background texture on sections ---- */
+  .ruled{
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 38px,
+      var(--paper-line) 39px
+    );
+  }
+
+  header.hero{
+    padding:72px 0 56px;
+    border-bottom: 2px solid var(--ink);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--forest-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--gold);
+    display:inline-block;
+    border-radius:50%;
+  }
+  h1.name{
+    font-family:'Newsreader', serif;
+    font-weight:600;
+    font-size:clamp(38px, 6vw, 64px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    max-width:11ch;
+  }
+  .headline{
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(19px, 2.4vw, 24px);
+    color:var(--forest-deep);
+    margin-top:20px;
+    max-width:34ch;
+  }
+  .lede{
+    margin-top:22px;
+    max-width:56ch;
+    font-size:16.5px;
+    color:var(--ink-soft);
+  }
+  .hero-meta{
+    margin-top:36px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .hero-meta span{white-space:nowrap;}
+  .hero-meta strong{color:var(--ink); font-weight:600;}
+
+  .section-nav{
+    margin-top:30px;
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+  }
+  .section-nav a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .section-nav a:hover{color:var(--ink); border-color:var(--gold);}
+
+  nav.contact-bar{
+    margin-top:34px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.02em;
+    padding:11px 20px;
+    border:1.5px solid var(--ink);
+    text-decoration:none;
+    display:inline-block;
+    transition:all .15s ease;
+  }
+  .btn.primary{background:var(--ink); color:var(--paper);}
+  .btn.primary:hover{background:var(--forest-deep); border-color:var(--forest-deep);}
+  .btn.ghost:hover{background:var(--ink); color:var(--paper);}
+
+  section{padding:64px 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:12px;
+    margin-bottom:8px;
+  }
+  .section-head h2{
+    font-family:'Newsreader', serif;
+    font-weight:600;
+    font-size:26px;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:0.05em;
+  }
+
+  /* ---- About ---- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:48px;
+    margin-top:32px;
+  }
+  .about-grid p{margin-bottom:14px; color:var(--ink-soft); font-size:15.5px;}
+  .conviction{
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--forest-deep);
+    border-left:3px solid var(--gold);
+    padding-left:18px;
+    margin:22px 0;
+  }
+  .cred-list{list-style:none; margin-top:6px;}
+  .cred-list li{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:10px 0;
+    border-bottom:1px dashed var(--rule);
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    color:var(--ink-soft);
+  }
+  .cred-list li span:first-child{color:var(--ink); font-weight:600;}
+
+  /* ---- Ledger / Projects ---- */
+  .ledger{margin-top:28px;}
+  .ledger-row{
+    display:grid;
+    grid-template-columns: 44px 1fr auto;
+    gap:20px;
+    align-items:start;
+    padding:22px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .ledger-row:first-of-type{border-top:1px solid var(--rule);}
+  .ledger-idx{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    padding-top:4px;
+  }
+  .ledger-body h3{
+    font-family:'Newsreader', serif;
+    font-weight:600;
+    font-size:19px;
+    margin-bottom:6px;
+  }
+  .ledger-body p{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    max-width:56ch;
+  }
+  .ledger-tools{
+    margin-top:10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .ledger-tools span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.03em;
+    color:var(--forest-deep);
+    background:rgba(127,214,196,0.12);
+    padding:3px 8px;
+    border-radius:2px;
+  }
+  .ledger-status{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    text-align:right;
+    white-space:nowrap;
+    padding-top:6px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:6px;
+  }
+  .ledger-status .repo-link{
+    color:var(--forest-deep);
+    text-decoration:none;
+    border-bottom:1px solid var(--forest-deep);
+    padding-bottom:1px;
+  }
+  .ledger-status .repo-link:hover{color:var(--gold); border-color:var(--gold);}
+
+  /* ---- Skills ---- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap:0;
+    margin-top:28px;
+    border-top:1px solid var(--ink);
+  }
+  .skill-col{
+    padding:20px 22px;
+    border-bottom:1px solid var(--ink);
+    border-right:1px solid var(--rule);
+  }
+  .skill-col:last-child{border-right:none;}
+  .skill-col h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--gold);
+    margin-bottom:12px;
+  }
+  .skill-col ul{list-style:none;}
+  .skill-col li{
+    font-size:14.5px;
+    padding:5px 0;
+    color:var(--ink);
+  }
+
+  /* ---- Footer ---- */
+  footer{
+    border-top:2px solid var(--ink);
+    padding:40px 0 60px;
+    margin-top:20px;
+  }
+  footer .foot-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  footer h2{
+    font-family:'Newsreader', serif;
+    font-weight:600;
+    font-size:30px;
+    max-width:16ch;
+  }
+  footer p{color:var(--ink-soft); margin-top:10px; max-width:40ch; font-size:14.5px;}
+  .foot-links{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+  .foot-links a{text-decoration:none; border-bottom:1px solid var(--ink); padding-bottom:1px;}
+  .fine-print{
+    margin-top:44px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap:44px;
+    align-items:center;
+  }
+  .hero-visual{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .hero-visual svg{width:100%; height:auto; max-width:420px;}
+  .hero-visual figcaption{
+    margin-top:14px;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .hero-visual figcaption em{
+    display:block;
+    margin-top:4px;
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-size:14px;
+    letter-spacing:0;
+    text-transform:none;
+    color:var(--forest-deep);
+  }
+
+  @media (max-width: 880px){
+    .hero-grid{grid-template-columns:1fr; gap:36px;}
+    .hero-visual{order:-1;}
+    .hero-visual svg{max-width:320px;}
+  }
+
+  @media (max-width: 720px){
+    .about-grid{grid-template-columns:1fr;}
+    .ledger-row{grid-template-columns:28px 1fr; }
+    .ledger-status{grid-column:2; text-align:left; padding-top:0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-grid">
+    <div class="hero-text">
+    <div class="eyebrow">Nairobi, Kenya — Data Analytics &amp; Business Intelligence</div>
+    <h1 class="name">Victor Muthii Munene</h1>
+    <p class="headline">I help businesses make better decisions with data — and read the numbers the way an accountant would.</p>
+    <p class="lede">Data Analyst working across the full analytics workflow — extracting and transforming
+      data with SQL and Python, analyzing trends and user behavior, and building dashboards that
+      communicate performance clearly. Grounded in Economics &amp; Statistics and CPA-level financial
+      training, I start with the business problem, not the dataset.</p>
+
+    <nav class="section-nav">
+      <a href="#about">About</a>
+      <a href="#work">Selected Work</a>
+      <a href="#writing">Field Notes</a>
+      <a href="#skills">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero-meta">
+      <span><strong>Focus:</strong> Data Analytics / BI / Analytics Consulting</span>
+      <span><strong>Background:</strong> Credit, Agriculture, Marketing, Finance</span>
+      <span><strong>Stack:</strong> Python · SQL · Power BI · Streamlit</span>
+    </div>
+
+    <nav class="contact-bar">
+      <a class="btn primary" href="mailto:mv.munene01@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://github.com/muthii-10" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ghost" href="https://linkedin.com/in/victor-muthii" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://yourname.substack.com" target="_blank" rel="noopener">Substack ↗</a>
+      <a class="btn ghost" href="#" target="_blank" rel="noopener">Download CV ↗</a>
+    </nav>
+    </div>
+
+    <div class="hero-visual">
+      <figure style="margin:0;">
+      <svg viewBox="0 0 460 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ledgerTitle">
+        <title id="ledgerTitle">Two T-accounts: Victor's skills, time, effort, money and obstacles, balanced against the value delivered to you</title>
+
+        <!-- ACCOUNT 1: VICTOR -->
+        <text x="230" y="24" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" letter-spacing="0.08em" font-weight="600" fill="var(--ink)">VICTOR MUTHII MUNENE</text>
+        <line x1="40" y1="36" x2="420" y2="36" stroke="var(--ink)" stroke-width="1.5" />
+
+        <text x="50" y="54" font-family="'IBM Plex Mono', monospace" font-size="10" font-style="italic" letter-spacing="0.05em" fill="var(--ink-soft)">DR — SKILLS</text>
+        <text x="410" y="54" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10" font-style="italic" letter-spacing="0.05em" fill="var(--ink-soft)">CR — INVESTED</text>
+
+        <line x1="230" y1="42" x2="230" y2="128" stroke="var(--rule)" stroke-width="1.5" />
+
+        <text x="50" y="74" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Data Analysis</text>
+        <text x="50" y="92" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Financial Literacy</text>
+        <text x="50" y="110" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Statistical Modeling</text>
+        <text x="50" y="128" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Communication</text>
+
+        <text x="410" y="74" text-anchor="end" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Time</text>
+        <text x="410" y="92" text-anchor="end" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Effort</text>
+        <text x="410" y="110" text-anchor="end" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Money</text>
+        <text x="410" y="128" text-anchor="end" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Obstacles</text>
+
+        <line x1="40" y1="138" x2="420" y2="138" stroke="var(--ink)" stroke-width="1" />
+        <line x1="40" y1="141" x2="420" y2="141" stroke="var(--ink)" stroke-width="1" />
+
+        <!-- connector -->
+        <text x="230" y="165" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="12.5" fill="var(--gold)">↓ in exchange for</text>
+
+        <!-- ACCOUNT 2: CLIENT -->
+        <text x="230" y="192" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" letter-spacing="0.08em" font-weight="600" fill="var(--ink)">YOU</text>
+        <line x1="40" y1="204" x2="420" y2="204" stroke="var(--ink)" stroke-width="1.5" />
+
+        <text x="50" y="222" font-family="'IBM Plex Mono', monospace" font-size="10" font-style="italic" letter-spacing="0.05em" fill="var(--ink-soft)">DR — RECEIVES</text>
+        <text x="410" y="222" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10" font-style="italic" letter-spacing="0.05em" fill="var(--ink-soft)">CR — IN RETURN</text>
+
+        <line x1="230" y1="210" x2="230" y2="260" stroke="var(--rule)" stroke-width="1.5" />
+
+        <text x="50" y="242" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Time (saved)</text>
+        <text x="50" y="260" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Excellence</text>
+
+        <text x="410" y="242" text-anchor="end" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Trust</text>
+        <text x="410" y="260" text-anchor="end" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" fill="var(--ink)">Partnership</text>
+
+        <line x1="40" y1="270" x2="420" y2="270" stroke="var(--ink)" stroke-width="1" />
+        <line x1="40" y1="273" x2="420" y2="273" stroke="var(--ink)" stroke-width="1" />
+
+        <!-- balance -->
+        <text x="230" y="308" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" letter-spacing="0.1em" fill="var(--gold)" font-weight="600">BALANCE C/D</text>
+        <text x="230" y="330" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="15" fill="var(--forest-deep)">Value delivered, trust earned.</text>
+      </svg>
+      </figure>
+    </div>
+
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-head">
+      <h2>About</h2>
+      <span class="tag">// 01 — profile</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Data Analyst focused on helping businesses make better decisions using data. I work
+          across the full analytics workflow — extracting and transforming data with SQL and Python,
+          analyzing trends and user behavior, and building dashboards that clearly communicate
+          performance and opportunity. My approach starts with the business problem, not the
+          dataset — the analysis follows from there.</p>
+        <p>What sets my work apart is a financial lens most analysts don't bring: I read numbers the
+          way an accountant reads a balance sheet, not just as inputs to a model. That means the
+          insight I hand back accounts for cash flow, risk, and the decision behind the data, not
+          just the chart.</p>
+        <p class="conviction">"Data without domain knowledge is just pretty stuff."</p>
+        <p>Currently open to <a href="#work" style="color:var(--forest-deep); border-bottom:1px solid var(--forest-deep); text-decoration:none;">projects and consulting work</a> in Data Analytics, Business Intelligence, and Analytics Consulting — remote-friendly.</p>
+      </div>
+      <div>
+        <h4 style="font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); margin-bottom:14px;">Services</h4>
+        <ul class="cred-list">
+          <li><span>Funnel analysis</span><span>conversion &amp; drop-off</span></li>
+          <li><span>Segmentation</span><span>behavior &amp; targeting</span></li>
+          <li><span>BI dashboards</span><span>Power BI, Streamlit</span></li>
+          <li><span>Data pipelines</span><span>automation, APIs</span></li>
+          <li><span>Reporting</span><span>SQL, Python analysis</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <span class="tag">// 02 — ledger</span>
+    </div>
+    <div class="ledger">
+
+      <div class="ledger-row">
+        <div class="ledger-idx">01</div>
+        <div class="ledger-body">
+          <h3>Customer Segmentation Engine</h3>
+          <p>Segmented a customer base using clustering to surface actionable groups for targeting,
+            with a live dashboard for non-technical stakeholders to explore results themselves.</p>
+          <div class="ledger-tools"><span>Python</span><span>PostgreSQL</span><span>Streamlit</span></div>
+        </div>
+        <div class="ledger-status">
+          <span>complete</span>
+          <a class="repo-link" href="#" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-idx">02</div>
+        <div class="ledger-body">
+          <h3>Loan Approval Prediction Model</h3>
+          <p>Built a classification model to predict loan approval outcomes, drawing on credit
+            analysis exposure from the Fortune DT Sacco internship to inform feature selection.</p>
+          <div class="ledger-tools"><span>Python</span><span>Scikit-learn</span><span>Pandas</span></div>
+        </div>
+        <div class="ledger-status">
+          <span>complete</span>
+          <a class="repo-link" href="#" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-idx">03</div>
+        <div class="ledger-body">
+          <h3>FIFA World Cup 2026 Prediction Pipeline</h3>
+          <p>End-to-end ML pipeline for a World Cup outcome competition — temporal leakage
+            prevention, feature engineering, and constrained bracket assignment for the new
+            Round-of-32 stage.</p>
+          <div class="ledger-tools"><span>Python</span><span>Feature Engineering</span><span>ML</span></div>
+        </div>
+        <div class="ledger-status">
+          <span>complete</span>
+          <a class="repo-link" href="#" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-idx">04</div>
+        <div class="ledger-body">
+          <h3>Interactive Sales Dashboard</h3>
+          <p>Built a self-contained, browser-openable dashboard from retail sales data — KPI
+            overview, filters, and charts designed for a business audience, not analysts.</p>
+          <div class="ledger-tools"><span>Python</span><span>HTML/JS</span><span>Data Viz</span></div>
+        </div>
+        <div class="ledger-status">
+          <span>complete</span>
+          <a class="repo-link" href="#" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-idx">05</div>
+        <div class="ledger-body">
+          <h3>Deep Learning Image Classification (x2)</h3>
+          <p>Two image classification projects exploring CNN architectures — full write-ups and
+            code available on GitHub.</p>
+          <div class="ledger-tools"><span>Python</span><span>Deep Learning</span></div>
+        </div>
+        <div class="ledger-status">
+          <span>complete</span>
+          <a class="repo-link" href="https://github.com/muthii-10" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="section-head">
+      <h2>Field notes</h2>
+      <span class="tag">// 03 — writing</span>
+    </div>
+    <p style="margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:56ch;">
+      Short write-ups on data, finance, and the space between them — published weekly on
+      <a href="https://yourname.substack.com" target="_blank" rel="noopener" style="border-bottom:1px solid var(--forest-deep); color:var(--forest-deep);">Substack ↗</a>.
+    </p>
+    <div class="ledger">
+
+      <div class="ledger-row">
+        <div class="ledger-idx">—</div>
+        <div class="ledger-body">
+          <h3>What a Sacco loan book actually tells you</h3>
+          <p>Placeholder — a walkthrough of reading credit risk from the numbers, not just the model output.</p>
+        </div>
+        <div class="ledger-status"><a href="https://yourname.substack.com" target="_blank" rel="noopener">coming soon</a></div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-idx">—</div>
+        <div class="ledger-body">
+          <h3>Reading a balance sheet like a data analyst</h3>
+          <p>Placeholder — notes from CPA study applied to spotting patterns in financial statements.</p>
+        </div>
+        <div class="ledger-status"><a href="https://yourname.substack.com" target="_blank" rel="noopener">coming soon</a></div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-idx">—</div>
+        <div class="ledger-body">
+          <h3>Building a dashboard someone will actually use</h3>
+          <p>Placeholder — lessons from the Superstore dashboard build on designing for non-analysts.</p>
+        </div>
+        <div class="ledger-status"><a href="https://yourname.substack.com" target="_blank" rel="noopener">coming soon</a></div>
+      </div>
+
+      <div class="ledger-row">
+        <div class="ledger-idx">→</div>
+        <div class="ledger-body">
+          <h3>Read all posts &amp; subscribe</h3>
+          <p>New field notes land weekly. Subscribing gets them straight to your inbox — no algorithm in between.</p>
+        </div>
+        <div class="ledger-status"><a href="https://yourname.substack.com" target="_blank" rel="noopener">visit substack →</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <h2>Toolkit</h2>
+      <span class="tag">// 04 — stack</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>Languages</h4>
+        <ul>
+          <li>Python (Pandas, NumPy)</li>
+          <li>SQL / PostgreSQL</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Modeling</h4>
+        <ul>
+          <li>Scikit-learn</li>
+          <li>Matplotlib</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>BI &amp; Dashboards</h4>
+        <ul>
+          <li>Power BI</li>
+          <li>Streamlit</li>
+          <li>Excel</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Domain</h4>
+        <ul>
+          <li>Credit &amp; lending analysis</li>
+          <li>Financial statements (CPA)</li>
+          <li>Agriculture-adjacent data</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="foot-grid">
+      <div>
+        <h2>Let's talk numbers.</h2>
+        <p>Available for freelance data analysis, dashboard builds, and financial/data consulting
+          work. Based in Nairobi, open to remote.</p>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:mv.munene01@gmail.com">mv.munene01@gmail.com</a>
+        <a href="https://github.com/muthii-10" target="_blank" rel="noopener">github.com/muthii-10</a>
+        <a href="https://linkedin.com/in/victor-muthii" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://yourname.substack.com" target="_blank" rel="noopener">Substack</a>
+      </div>
+    </div>
+    <div class="fine-print">
+      <span>Victor Muthii Munene</span>
+      <span>Nairobi, Kenya</span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
